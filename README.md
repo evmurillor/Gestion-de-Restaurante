@@ -1,98 +1,22 @@
-Sistema de Gestión de Restaurante
+# Semana 4 – Gestión de un restaurante en Python
 
-## Datos del estudiante
+**Estudiante:** Edison Vinicio Murillo Ruales
 
-- Nombre completo: Edison Vinicio Murillo Ruales
-- Universidad: Universidad Estatal Amazónica
-- Carrera: Tecnologías de la Información
-- Asignatura: Programación Orientada a Objetos
-- Semana: 4
-- Lenguaje de programación: Python
+## Descripción
 
-## Descripción del proyecto
-
-En esta actividad desarrollé un sistema básico de gestión
-de un restaurante llamado El Rincón Amazónico, utilizando
-los fundamentos de la Programación Orientada a Objetos.
-
-El programa permite registrar productos y clientes, almacenar
-su información y mostrar los datos de manera organizada
-en la consola.
-
-Para su desarrollo utilicé clases, objetos, atributos,
-constructores, métodos e importaciones entre archivos.
-
-## Objetivo
-
-Aplicar los conocimientos adquiridos sobre la organización
-modular de un proyecto en Python, separando las responsabilidades
-de cada clase para facilitar la comprensión y el mantenimiento
-del código.
+El programa registra dos productos y dos clientes de El Rincón Amazónico. Al ejecutarlo, muestra en consola el nombre, la categoría y el precio de cada producto, junto con los nombres de los clientes y sus mesas.
 
 ## Estructura del proyecto
 
-### Carpeta restaurante_app
+- `restaurante_app/modelos/producto.py` define la clase Producto y el formato del precio.
+- `restaurante_app/modelos/cliente.py` define la clase Cliente y guarda la mesa asignada.
+- `restaurante_app/servicios/restaurante.py` administra las listas de productos y clientes.
+- `restaurante_app/main.py` importa las clases, crea los objetos y solicita el resumen.
 
-Es la carpeta principal que contiene los módulos necesarios
-para el funcionamiento del programa.
+## Ejecución
 
-### Carpeta modelos
+Desde la carpeta que contiene este README, ejecuta `python restaurante_app/main.py` con Python 3.6 o posterior.
 
-Contiene las clases que representan los elementos del restaurante.
+## Reflexión
 
-- producto.py: contiene la clase Producto, que almacena el
-  nombre, la categoría y el precio de cada producto.
-
-- cliente.py: contiene la clase Cliente, que almacena el
-  nombre del cliente y el número de mesa asignada.
-
-### Carpeta servicios
-
-- restaurante.py: contiene la clase Restaurante, encargada
-  de administrar los productos y clientes registrados,
-  mediante métodos que permiten agregar y mostrar información.
-
-### Archivo principal
-
-- main.py: es el punto de inicio del programa. Se encarga
-  de importar las clases, crear los objetos y ejecutar los
-  métodos correspondientes.
-
-## Conceptos aplicados
-
-- Programación Orientada a Objetos.
-- Clases y objetos.
-- Atributos y métodos.
-- Constructor __init__().
-- Método especial __str__().
-- Abstracción.
-- Importación de módulos.
-- Separación de responsabilidades.
-
-## Ejecución del programa
-
-Para ejecutar el programa se debe abrir el proyecto en
-Visual Studio Code y ejecutar el archivo main.py.
-
-También se puede ejecutar desde la terminal utilizando
-el siguiente comando desde la raíz del repositorio:
-
-python restaurante_app/main.py
-
-## Reflexión personal
-
-Al desarrollar esta actividad pude comprender la importancia
-de organizar un programa en diferentes archivos, ya que
-esto me permitió identificar con mayor facilidad la función
-que cumple cada clase dentro del sistema.
-
-Por ejemplo, si necesito modificar la información de un
-producto, puedo hacerlo directamente en el archivo producto.py
-sin tener que revisar todo el programa.
-
-También aprendí cómo utilizar las importaciones para que
-los diferentes archivos puedan trabajar en conjunto.
-Considero que modularizar el código es importante porque
-facilita la identificación de errores, permite realizar
-cambios de manera ordenada y ayuda a comprender mejor
-el funcionamiento del programa.
+Al separar el programa en archivos entendí mejor dónde hacer cada cambio. Por ejemplo, si quiero mostrar el precio con dos decimales, puedo hacerlo en el método `__str__()` de Producto. Así puedo modificar la presentación sin tocar el registro de clientes ni el archivo principal.
